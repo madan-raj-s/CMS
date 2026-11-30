@@ -5,7 +5,6 @@ import java.nio.charset.StandardCharsets;
 import java.nio.file.*;
 import java.sql.*;
 import java.util.*;
-
 class Event {
     int id;
     String name, date, venue;
@@ -48,7 +47,11 @@ public class Main {
             return;
         }
 
-        HttpServer server = HttpServer.create(new InetSocketAddress(8080), 0);
+       int port = Integer.parseInt(System.getenv().getOrDefault("PORT", "8080"));
+
+HttpServer server = HttpServer.create(
+    new InetSocketAddress("0.0.0.0", port), 0
+);
         server.createContext("/api/events", Main::handleEvents);
         server.createContext("/api/register", Main::handleRegister);
         server.createContext("/api/students", Main::handleStudents);
